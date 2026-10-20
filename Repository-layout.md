@@ -1,10 +1,10 @@
-This page describes what the template contains and how to organise your own files.
+This page describes what the template contains and how to organize your own files.
 
 ## What the template contains
 
 ```
 .github/
-├── ci.yaml                  # CI configuration (see CI Configuration Reference)
+├── ci.yaml                  # CI configuration (see CI configuration reference)
 └── workflows/
     ├── rock.yml             # "Rock pipeline": validate, build, test, upload
     └── threats.yml          # "Threat monitor": scheduled vulnerability scan
@@ -21,7 +21,7 @@ README.md                    # Placeholder, replace with your rock's README
 | `.gitignore` | Ignores `*.rock`, `.craft-spread*/`, `.spread-reuse*` and editor folders. |
 | `CODEOWNERS` | [GitHub code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). The last matching rule wins. |
 
-Both workflows reference `rocks-actions` by a **pinned commit SHA**. See [Maintaining Your Repository](Maintaining-Your-Repository).
+Both workflows reference `rocks-actions` by a **pinned commit SHA**. See [Maintaining your repository](Maintaining-your-repository).
 
 ## Adding your rock
 
@@ -111,6 +111,6 @@ main/
 
 | File | Where | Purpose |
 |---|---|---|
-| `spread.yaml` | Next to `rockcraft.yaml` | Enables `rockcraft test`; the CI runs the tests when this file exists. See [Testing Your Rock](Testing-Your-Rock). |
-| `.trivyignore` | Next to `rockcraft.yaml` | Vulnerability IDs to ignore in the scheduled scan. See [Vulnerability Scanning](Vulnerability-Scanning#ignoring-vulnerabilities). |
+| `spread.yaml` | Next to `rockcraft.yaml` | Enables `rockcraft test`; the CI runs the tests when this file exists. See [Testing your rock](Testing-your-rock). |
+| `.trivyignore` | Next to `rockcraft.yaml` | Vulnerability IDs to ignore in the scheduled scan. See [Vulnerability scanning](Vulnerability-scanning#ignoring-vulnerabilities). |
 | `SECURITY.md` | Repository root | Your security policy. See [GitHub's guide](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository). |
