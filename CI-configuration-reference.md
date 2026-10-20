@@ -3,7 +3,7 @@ The behaviour of the CI is configured in `.github/ci.yaml`. This page is the com
 The file is validated at the start of every run. **Unknown keys are rejected**, so a typo fails the run instead of being silently ignored.
 
 > [!NOTE]
-> This reference describes `canonical/rocks-actions` **v1.4.1**, the version pinned by the template. See [Maintaining your repository](Maintaining-your-repository).
+> This reference describes `canonical/rocks-actions` **v1.4.1**, the version pinned by the template. Information on how to update from an older version can be found in [Maintaining your repository](Maintaining-your-repository).
 
 ## Default configuration
 
