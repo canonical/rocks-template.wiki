@@ -1,4 +1,4 @@
-The behaviour of the CI is configured in `.github/ci.yaml`. This page is the complete reference of that file. For guided examples, see [Publishing to Registries](Publishing-to-registries) and [Ubuntu Pro Rocks](Ubuntu-Pro-rocks).
+The behaviour of the CI is configured in `.github/ci.yaml`. This page is the complete reference of that file. For guided examples, see [Publishing to registries](Publishing-to-registries) and [Ubuntu Pro Rocks](Ubuntu-Pro-rocks).
 
 The file is validated at the start of every run. **Unknown keys are rejected**, so a typo fails the run instead of being silently ignored.
 
