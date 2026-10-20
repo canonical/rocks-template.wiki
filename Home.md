@@ -37,9 +37,9 @@ The workflows in your repository are thin wrappers around reusable workflows fro
 
 1. [Create a repository from this template](Getting-started#1-create-your-repository).
 2. If the repository is private or internal, [add the `REPO_CLONER_TOKEN` secret](Secrets-and-Permissions#repo_cloner_token).
-3. Add your `rockcraft.yaml` (and, ideally, a `spread.yaml` with tests) at the repository root. See [Defining your rock](Defining-your-rock).
+3. Add your `rockcraft.yaml` (and, ideally, a `spread.yaml` with tests) at the repository root. See [Defining your rock](Defining-your-rock) for information on what to include there.
 4. Smoke test locally with `rockcraft pack`.
-5. Commit and push. The **Rock pipeline** runs automatically; on `main` it publishes the rock to GHCR.
+5. Commit and push. The **rock pipeline** runs automatically; on `main` it publishes the rock to GHCR.
 
 > [!NOTE]
 > The template ships **without** a rock. Until a `rockcraft.yaml` exists in a directory listed in `.github/ci.yaml`, the build, test and upload stages are skipped with a warning rather than failing.
