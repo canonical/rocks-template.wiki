@@ -5,7 +5,7 @@ Every rock is tested in two complementary ways:
 
 ## Your tests: spread
 
-If `spread.yaml` exists in the rock's directory, the CI runs `rockcraft test` as part of the **Build** stage. If the file does not exist, this step is skipped (the generic checks still run).
+If `spread.yaml` exists in the rock's directory, the CI runs `rockcraft test` as part of the `build` stage. If the file does not exist, this step is skipped (the generic checks still run).
 
 ### Files
 
