@@ -20,24 +20,24 @@ The workflows in your repository are thin wrappers around reusable workflows fro
 
 | I want to... | Read |
 |---|---|
-| Create my first rock repository | [Getting Started](Getting-Started) |
-| Understand what is in the template and where my files go | [Repository Layout](Repository-Layout) |
-| Write the `rockcraft.yaml` and build it locally | [Defining Your Rock](Defining-Your-Rock) |
-| Add and run tests for my rock | [Testing Your Rock](Testing-Your-Rock) |
-| Know what the CI does and when | [CI Pipeline](CI-Pipeline) |
-| Change what the CI builds or publishes | [CI Configuration Reference](CI-Configuration-Reference) |
-| Publish to Docker Hub, ECR or another registry | [Publishing to Registries](Publishing-to-Registries) |
-| Build rocks with Ubuntu Pro services | [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks) |
-| Understand the daily CVE scan | [Vulnerability Scanning](Vulnerability-Scanning) |
-| Configure tokens and secrets | [Secrets and Permissions](Secrets-and-Permissions) |
-| Update the pinned workflows | [Maintaining Your Repository](Maintaining-Your-Repository) |
+| Create my first rock repository | [Getting started](Getting-started) |
+| Understand what is in the template and where my files go | [Repository layout](Repository-layout) |
+| Write the `rockcraft.yaml` and build it locally | [Defining your rock](Defining-your-rock) |
+| Add and run tests for my rock | [Testing your rock](Testing-your-rock) |
+| Know what the CI does and when | [CI pipeline](CI-pipeline) |
+| Change what the CI builds or publishes | [CI configuration reference](CI-configuration-reference) |
+| Publish to Docker Hub, ECR or another registry | [Publishing to registries](Publishing-to-registries) |
+| Build rocks with Ubuntu Pro services | [Ubuntu Pro rocks](Ubuntu-Pro-rocks) |
+| Understand the daily CVE scan | [Vulnerability scanning](Vulnerability-scanning) |
+| Configure tokens and secrets | [Secrets and permissions](Secrets-and-permissions) |
+| Update the pinned workflows | [Maintaining your repository](Maintaining-your-repository) |
 | Fix a failing pipeline | [Troubleshooting](Troubleshooting) |
 
 ## Quick start
 
-1. [Create a repository from this template](Getting-Started#1-create-your-repository).
+1. [Create a repository from this template](Getting-started#1-create-your-repository).
 2. If the repository is private or internal, [add the `REPO_CLONER_TOKEN` secret](Secrets-and-Permissions#repo_cloner_token).
-3. Add your `rockcraft.yaml` (and, ideally, a `spread.yaml` with tests) at the repository root. See [Defining Your Rock](Defining-Your-Rock).
+3. Add your `rockcraft.yaml` (and, ideally, a `spread.yaml` with tests) at the repository root. See [Defining your rock](Defining-your-rock).
 4. Smoke test locally with `rockcraft pack`.
 5. Commit and push. The **Rock pipeline** runs automatically; on `main` it publishes the rock to GHCR.
 
