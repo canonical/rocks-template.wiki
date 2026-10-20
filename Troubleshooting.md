@@ -1,4 +1,4 @@
-Common problems, grouped by the stage of the [CI pipeline](CIpPipeline) in which they appear.
+Common problems, grouped by the stage of the [CI pipeline](CI-pipeline) in which they appear.
 
 ## Validate stage
 
