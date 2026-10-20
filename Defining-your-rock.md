@@ -4,7 +4,7 @@ The rock is defined by a `rockcraft.yaml` file. This page covers the parts of it
 
 ```yaml
 name: my-rock-name
-base: ubuntu@24.04          # see https://documentation.ubuntu.com/rockcraft/en/stable/explanation/bases/
+base: ubuntu@24.04          # see https://ubuntu.com/containers/rockcraft/docs/latest/explanation/bases/
 version: '0.1'              # just for humans; semantic versioning is recommended
 summary: Single-line elevator pitch for your amazing rock    # max 79 characters
 description: |
@@ -18,7 +18,7 @@ parts:
         plugin: nil
 ```
 
-Use `base: bare` together with a `build-base` to create [chiselled](https://ubuntu.com/containers/rockcraft/docs/1/explanation/chisel/) rocks.
+Use `base: bare` together with a `build-base` to create [chiselled](https://ubuntu.com/containers/rockcraft/docs/latest/explanation/chisel/) rocks.
 
 ## Fields the CI relies on
 
@@ -45,11 +45,11 @@ The published image reference is derived from the rock, not from its directory:
 | `name: my-rock`, `version: '2.4'`, `base: bare`, `build-base: ubuntu@22.04` | `my-rock:2.4-22.04_edge` |
 
 - For GHCR, `<registry>` is `ghcr.io/<owner>/<repository>`.
-- For additional registries, `<registry>` is the `uri` you configured. See [Publishing to Registries](Publishing-to-Registries).
+- For additional registries, `<registry>` is the `uri` you configured. See [Publishing to registries](Publishing-to-registries).
 - The `_edge` suffix is fixed.
 
 > [!WARNING]
-> If the `base` does not contain a recognisable Ubuntu release (`NN.NN`, `NN@NN` or `devel`), the validation step fails. See [Troubleshooting](Troubleshooting#base-does-not-match-the-expected-pattern).
+> If the `base` does not contain a recognizable Ubuntu release (`NN.NN`, `NN@NN` or `devel`), the validation step fails. See [Troubleshooting](Troubleshooting#base-does-not-match-the-expected-pattern).
 
 ### Platforms
 
