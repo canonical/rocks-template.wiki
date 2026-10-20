@@ -53,9 +53,9 @@ Create the secrets listed for the method you use. The names are up to you; they 
 |---|---|
 | `basic` | A username and a password (or access token) |
 | `ecr`, `ecr-public` | An AWS access key ID and an AWS secret access key (the region is not secret) |
-| `bearer` | A token (not currently supported by the upload workflow, see [Publishing to Registries](Publishing-to-Registries#bearer-token)) |
+| `bearer` | A token (not currently supported by the upload workflow, see [Publishing to registries](Publishing-to-registries#bearer-token)) |
 
-See [Publishing to Registries](Publishing-to-Registries#authentication-methods) for examples.
+See [Publishing to registries](Publishing-to-registries#authentication-methods) for examples.
 
 ## Pro rocks
 
@@ -66,7 +66,7 @@ Create two secrets and reference them from the image's `pro.config`:
 | `token` | Your Ubuntu Pro token |
 | `artifact-passphrase` | A passphrase you choose; it encrypts the Pro build artifacts between jobs. Use a long, random value. |
 
-See [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks).
+See [Ubuntu Pro rocks](Ubuntu-Pro-rocks).
 
 ## `GITHUB_TOKEN` and workflow permissions
 
