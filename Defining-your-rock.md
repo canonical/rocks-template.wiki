@@ -18,7 +18,7 @@ parts:
         plugin: nil
 ```
 
-Use `base: bare` together with a `build-base` to create [chiselled](https://ubuntu.com/containers/rockcraft/docs/latest/explanation/chisel/) rocks.
+Use `base: bare` together with a `build-base` to create [chiseled rocks](https://ubuntu.com/containers/rockcraft/docs/latest/explanation/chisel/).
 
 ## Fields the CI relies on
 
@@ -45,11 +45,11 @@ The published image reference is derived from the rock, not from its directory:
 | `name: my-rock`, `version: '2.4'`, `base: bare`, `build-base: ubuntu@22.04` | `my-rock:2.4-22.04_edge` |
 
 - For GHCR, `<registry>` is `ghcr.io/<owner>/<repository>`.
-- For additional registries, `<registry>` is the `uri` you configured. See [Publishing to registries](Publishing-to-registries).
+- For [additional registries](Publishing-to-registries#additional-registries), `<registry>` is the `uri` you configured.
 - The `_edge` suffix is fixed.
 
 > [!WARNING]
-> If the `base` does not contain a recognizable Ubuntu release (`NN.NN`, `NN@NN` or `devel`), the validation step fails. See [Troubleshooting](Troubleshooting#base-does-not-match-the-expected-pattern).
+> If the `base` does not contain a recognizable Ubuntu release (`NN.NN`, `NN@NN` or `devel`), the validation step fails. See [Troubleshooting](Troubleshooting#base-does-not-match-the-expected-pattern) for guidance on how to solve this.
 
 ### Platforms
 
@@ -74,7 +74,7 @@ sudo snap install lxd
 rockcraft pack
 ```
 
-This produces a `<name>_<version>_<arch>.rock` file (ignored by the template's `.gitignore`). To try it out with Docker:
+This produces a `<name>_<version>_<arch>.rock` file (ignored by the template's `.gitignore`). To try it out with Docker, run:
 
 ```bash
 sudo rockcraft.skopeo --insecure-policy copy \
@@ -88,4 +88,4 @@ docker run --rm my-rock-name:latest
 
 ## Where to put the file
 
-Put `rockcraft.yaml` in the directory referenced by `images[].directory` in `.github/ci.yaml` (the repository root by default). See [Repository Layout](Repository-Layout).
+Put `rockcraft.yaml` in the directory referenced by `images[].directory` in `.github/ci.yaml` (the [repository root by default](Repository-layout#single-rock-at-the-repository-root-default)).
