@@ -27,11 +27,11 @@ Pinning to a full SHA guarantees that the code your CI runs only changes when yo
 
 ## Picking up template changes
 
-The template's workflow files are small, and the logic lives in `rocks-actions`, so most improvements reach you by updating the pin. For other template changes (new files or changes in `ci.yaml` structure), compare your repository with the [template](https://github.com/canonical/rocks-template) and port the differences.
+The template's workflow files are small, and the logic lives in `rocks-actions`, so most improvements reach you by updating the pin. For other template changes (new files or changes in `ci.yaml` structure), compare your repository with the template and port the differences.
 
 ## Housekeeping checklist
 
 - **`CODEOWNERS`**: keep it up to date so the right people review changes.
-- **`REPO_CLONER_TOKEN`**: renew before it expires (private/internal repositories only). See [Secrets and Permissions](Secrets-and-Permissions#repo_cloner_token).
+- **`REPO_CLONER_TOKEN`**: renew before it expires (private/internal repositories only). See [Secrets and Permissions](Secrets-and-Permissions#repo_cloner_token) for more information on this token.
 - **Registry credentials**: rotate regularly and update the matching secrets.
 - **Vulnerability issues**: triage the issues opened by the [Threat monitor](Vulnerability-scanning), and prune stale entries from `.trivyignore`.
