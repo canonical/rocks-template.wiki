@@ -23,7 +23,7 @@ Pinning to a full SHA guarantees that the code your CI runs only changes when yo
 > Tools such as [Renovate](https://docs.renovatebot.com/modules/manager/github-actions/) and [Dependabot](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/keeping-your-actions-up-to-date-with-dependabot) can open these update PRs for you and understand the `# vX.Y.Z` comment convention.
 
 > [!NOTE]
-> This documentation describes `rocks-actions` **v1.4.X**. Behaviour of newer versions may differ. In particular, check the notes about `bearer` authentication, `lfs` and `cve-scan` in the [CI Configuration Reference](CI-Configuration-Reference) after updating.
+> This documentation describes `rocks-actions` **v1.4.X**. Behavior of newer versions may differ. In particular, check the notes about `bearer` authentication, `lfs` and `cve-scan` in the [CI configuration reference](CI-configuration-reference) after updating.
 
 ## Picking up template changes
 
@@ -34,4 +34,4 @@ The template's workflow files are small, and the logic lives in `rocks-actions`,
 - **`CODEOWNERS`**: keep it up to date so the right people review changes.
 - **`REPO_CLONER_TOKEN`**: renew before it expires (private/internal repositories only). See [Secrets and Permissions](Secrets-and-Permissions#repo_cloner_token).
 - **Registry credentials**: rotate regularly and update the matching secrets.
-- **Vulnerability issues**: triage the issues opened by the [Threat monitor](Vulnerability-Scanning), and prune stale entries from `.trivyignore`.
+- **Vulnerability issues**: triage the issues opened by the [Threat monitor](Vulnerability-scanning), and prune stale entries from `.trivyignore`.
