@@ -9,7 +9,7 @@ ghcr:
   upload: true
 ```
 
-Images are pushed to:
+Images are pushed to
 
 ```
 ghcr.io/<owner>/<repository>/<rock-name>:<version>-<base>_edge
@@ -25,11 +25,11 @@ Publishing to another registry takes two steps.
 
 ### 1. Store the credentials as secrets
 
-In your repository, go to **Settings → Secrets and variables → Actions** and create the secrets your registry needs. See [Secrets and permissions](Secrets-and-permissions).
+In your repository, go to **Settings → Secrets and variables → Actions** and create the [secrets](Secrets-and-permissions) your registry needs 
 
 ### 2. Declare the registry and select it per image
 
-Define the registry under `registries`, giving it a name, then reference that name from the images that should be published to it:
+Define the registry under `registries` and give it a name. Then, reference that name in the images that should be published to it:
 
 ```yaml
 registries:
@@ -47,7 +47,7 @@ images:
       - docker.io
 ```
 
-The image is then pushed to `docker.io/ubuntu/my-rock-name:0.1-24.04_edge` (in addition to GHCR, if enabled).
+In this case, the image is then pushed to `docker.io/ubuntu/my-rock-name:0.1-24.04_edge` (in addition to GHCR, if enabled).
 
 > [!IMPORTANT]
 > Write only the **names** of secrets in `ci.yaml`, in the form `secrets.<NAME>`. Never write the credentials themselves.
@@ -108,4 +108,4 @@ Each registry gets its own upload job, and they run independently: a failure to 
 
 ## Registry reference
 
-The full list of registry options is in the [CI configuration reference](CI-configuration-reference#registries).
+The full list of registry options can be found in the [CI configuration reference](CI-configuration-reference#registries).
