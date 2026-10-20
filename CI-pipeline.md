@@ -18,9 +18,9 @@ Validate ──▶ Build ──▶ Test ──▶ Upload
 
 ### 1. Validate
 
-- Reads and validates `.github/ci.yaml`. Any error here fails the run immediately, with a message pointing to the problem. See the [CI Configuration Reference](CI-Configuration-Reference) and [Troubleshooting](Troubleshooting#configuration-validation-errors).
+- Reads and validates `.github/ci.yaml`. Any error here fails the run immediately, with a message pointing to the problem. See the [CI configuration reference](CI-configuration-reference) and [Troubleshooting](Troubleshooting#configuration-validation-errors).
 - Expands the `images` list into a **build matrix** (one entry per rock) and an **upload matrix** (one entry per rock and extra registry).
-- Reads each rock's `name`, `version` and `base` to compute its [image tag](Defining-Your-Rock#image-names-and-tags).
+- Reads each rock's `name`, `version` and `base` to compute its [image tag](Defining-your-rock#image-names-and-tags).
 - Chooses the runners for each architecture.
 
 If an image's directory has no `rockcraft.yaml`, it is skipped with a warning. If **no** image remains, the Build, Test and Upload stages are skipped entirely and the pipeline succeeds. This is why a freshly created repository does not fail.
@@ -29,10 +29,10 @@ If an image's directory has no `rockcraft.yaml`, it is skipped with a warning. I
 
 For each rock, and each architecture in its `platforms`:
 
-1. Checks out your repository (using [`REPO_CLONER_TOKEN`](Secrets-and-Permissions#repo_cloner_token) for private and internal repositories).
-2. Attaches Ubuntu Pro, if [requested](Ubuntu-Pro-Rocks).
+1. Checks out your repository (using [`REPO_CLONER_TOKEN`](Secrets-and-permissions#repo_cloner_token) for private and internal repositories).
+2. Attaches Ubuntu Pro, if [requested](Ubuntu-Pro-rocks).
 3. Packs the rock with Rockcraft.
-4. Runs your [spread tests](Testing-Your-Rock#your-tests-spread), if the rock has a `spread.yaml`.
+4. Runs your [spread tests](Testing-your-rock#your-tests-spread), if the rock has a `spread.yaml`.
 
 The per-architecture results are then assembled into a single multi-architecture OCI archive, stored as a workflow artifact. Pro-enabled artifacts are encrypted with your passphrase.
 
@@ -40,7 +40,7 @@ The artifact is named after the rock's directory (`/` replaced by `-`), or after
 
 ### 3. Test
 
-Runs the [generic checks](Testing-Your-Rock#generic-checks) on every built rock. A failure for one rock does not cancel the others.
+Runs the [generic checks](Testing-your-rock#generic-checks) on every built rock. A failure for one rock does not cancel the others.
 
 ### 4. Upload
 
@@ -62,7 +62,7 @@ On pull requests and on branches other than `main`, the pipeline stops after the
 
 ## Threat monitor
 
-Runs daily and on demand. If `ghcr.cve-scan` is enabled, it pulls each published image from GHCR, scans it for vulnerabilities and opens or updates a GitHub issue when it finds some. See [Vulnerability Scanning](Vulnerability-Scanning).
+Runs daily and on demand. If `ghcr.cve-scan` is enabled, it pulls each published image from GHCR, scans it for vulnerabilities and opens or updates a GitHub issue when it finds some. See [Vulnerability scanning](Vulnerability-scanning).
 
 ## Pinned versions
 
@@ -70,7 +70,7 @@ The template calls `canonical/rocks-actions` through a full commit SHA (with the
 
 ## Customizing
 
-Almost everything you will want to change is in [`.github/ci.yaml`](CI-Configuration-Reference):
+Almost everything you will want to change is in [`.github/ci.yaml`](CI-configuration-reference):
 
 - which rock directories are built
 - whether to publish to GHCR
