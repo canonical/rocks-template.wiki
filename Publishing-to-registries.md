@@ -1,4 +1,4 @@
-Rocks can be published to GHCR and to any number of additional registries. Publishing happens in the **Upload** stage of the [CI Pipeline](CI-Pipeline), only for pushes to `main` and only after the build and tests succeed.
+Rocks can be published to GHCR and to any number of additional registries. Publishing happens in the **Upload** stage of the [CI pipeline](CI-pipeline), only for pushes to `main` and only after the build and tests succeed.
 
 ## GitHub Container Registry (GHCR)
 
@@ -17,7 +17,7 @@ ghcr.io/<owner>/<repository>/<rock-name>:<version>-<base>_edge
 
 using the workflow's built-in `GITHUB_TOKEN`; you do not need to create a secret. The `rock.yml` workflow already grants the required `packages: write` permission.
 
-Set `upload: false` to build and test without publishing. Disabling GHCR upload also disables the [vulnerability scan](Vulnerability-Scanning), which scans the images published there.
+Set `upload: false` to build and test without publishing. Disabling GHCR upload also disables the [vulnerability scan](Vulnerability-ccanning), which scans the images published there.
 
 ## Additional registries
 
@@ -25,7 +25,7 @@ Publishing to another registry takes two steps.
 
 ### 1. Store the credentials as secrets
 
-In your repository, go to **Settings → Secrets and variables → Actions** and create the secrets your registry needs. See [Secrets and Permissions](Secrets-and-Permissions).
+In your repository, go to **Settings → Secrets and variables → Actions** and create the secrets your registry needs. See [Secrets and permissions](Secrets-and-permissions).
 
 ### 2. Declare the registry and select it per image
 
@@ -108,4 +108,4 @@ Each registry gets its own upload job, and they run independently: a failure to 
 
 ## Registry reference
 
-The full list of registry options is in the [CI Configuration Reference](CI-Configuration-Reference#registries).
+The full list of registry options is in the [CI configuration reference](CI-configuration-reference#registries).
