@@ -1,4 +1,4 @@
-Common problems, grouped by the stage of the [CI pipeline](CI-Pipeline) in which they appear.
+Common problems, grouped by the stage of the [CI pipeline](CIpPipeline) in which they appear.
 
 ## Validate stage
 
@@ -18,7 +18,7 @@ The **Validate** job fails with a message describing the problem in `.github/ci.
 | `Wildcard '*' must be the only character in directory` | Use `directory: "*"` alone; patterns like `rocks/*` are not supported. |
 | `Invalid Ubuntu Pro service '<service>'` | See the [allowed services](CI-Configuration-Reference#pro). |
 
-See the [CI Configuration Reference](CI-Configuration-Reference#validation-rules-at-a-glance).
+See the [CI configuration reference](CI-configuration-reference#validation-rules-at-a-glance).
 
 ### Base does not match the expected pattern
 
@@ -26,7 +26,7 @@ See the [CI Configuration Reference](CI-Configuration-Reference#validation-rules
 Base '<base>' in '<dir>/rockcraft.yaml' does not match the expected pattern.
 ```
 
-The CI derives the image tag from the rock's `base` (or `build-base` when `base: bare`), which must end with an Ubuntu release (`ubuntu@24.04`, `ubuntu@26.04`, etc.) or `devel`. Fix the `base` in your `rockcraft.yaml`. See [Image names and tags](Defining-Your-Rock#image-names-and-tags).
+The CI derives the image tag from the rock's `base` (or `build-base` when `base: bare`), which must end with an Ubuntu release (`ubuntu@24.04`, `ubuntu@26.04`, etc.) or `devel`. Fix the `base` in your `rockcraft.yaml`. See [Image names and tags](Defining-your-rock#image-names-and-tags).
 
 ### Artifact name conflict
 
@@ -54,12 +54,12 @@ The build job fails while cloning your repository. Check the [`REPO_CLONER_TOKEN
 
 - it exists, with exactly that name,
 - it has **Contents: Read** and **Metadata: Read**,
-- its resource owner is the organisation owning the repository, and it has access to this repository,
+- its resource owner is the organization owning the repository, and it has access to this repository,
 - it has **not expired**.
 
 ### Build fails for an architecture
 
-Only `amd64` and `arm64` have GitHub-hosted runners outside the `canonical` organisation. Remove other architectures from `platforms`. See [Platforms](Defining-Your-Rock#platforms).
+Only `amd64` and `arm64` have GitHub-hosted runners outside the `canonical` organization. Remove other architectures from `platforms`. See [Platforms](Defining-your-rock#platforms).
 
 ### Pro build: token or passphrase missing
 
@@ -72,7 +72,7 @@ The secret names in `pro.config` do not match existing secrets, or the secrets a
 
 ### Spread tests fail
 
-Reproduce locally with `rockcraft test` from the rock's directory (see [Testing Your Rock](Testing-Your-Rock#running-the-tests-locally)). Check the Actions log of the Build job: the spread output includes the failing task.
+Reproduce locally with `rockcraft test` from the rock's directory (see [Testing your rock](Testing-your-rock#running-the-tests-locally)). Check the Actions log of the Build job: the spread output includes the failing task.
 
 ## Test stage
 
@@ -100,7 +100,7 @@ Also check that `ghcr.upload` is `true` for GHCR, and that the image lists the r
 Uploading Pro enabled rocks to GHCR is not allowed for public repositories.
 ```
 
-Expected for a Pro rock in a public repository. See [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks#public-repositories).
+Expected for a Pro rock in a public repository. See [Ubuntu Pro rocks](Ubuntu-Pro-rocks#public-repositories).
 
 ### Registry login fails
 
@@ -117,4 +117,4 @@ Expected for a Pro rock in a public repository. See [Ubuntu Pro Rocks](Ubuntu-Pr
 
 ## Still stuck?
 
-Check the logs of the failing job in the **Actions** tab (enable *Re-run jobs → Enable debug logging* for more detail), and compare your setup with the [CI Configuration Reference](CI-Configuration-Reference) and the [CI Pipeline](CI-Pipeline) page.
+Check the logs of the failing job in the **Actions** tab (enable *Re-run jobs → Enable debug logging* for more detail), and compare your setup with the [CI configuration reference](CI-configuration-reference) and the [CI pipeline](CI-pipeline) page.
