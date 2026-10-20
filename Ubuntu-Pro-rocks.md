@@ -1,4 +1,4 @@
-Rocks can be built with [Ubuntu Pro](https://ubuntu.com/pro) services enabled, for example `esm-apps` to include packages with extended security maintenance.
+Rocks can be built with [Ubuntu Pro](https://ubuntu.com/pro) services enabled, for example `esm-apps`, to include packages with extended security maintenance.
 
 ## Prerequisites
 
@@ -34,7 +34,7 @@ images:
 | `pro.config.token` | `secrets.<NAME>` of the secret holding the Pro token. |
 | `pro.config.artifact-passphrase` | `secrets.<NAME>` of the secret holding the encryption passphrase. |
 
-Both `token` and `artifact-passphrase` are required. See the [CI Configuration Reference](CI-Configuration-Reference#pro).
+Both `token` and `artifact-passphrase` are required. See the [CI configuration reference](CI-configuration-reference#pro).
 
 ## How it works
 
@@ -51,9 +51,9 @@ The artifact name includes the enabled services (for example `my-rock-0.1-24.04-
 
 To publish a Pro-enabled rock to GHCR, use an **internal or private** repository and make sure the [`REPO_CLONER_TOKEN`](Secrets-and-Permissions#repo_cloner_token) secret is configured.
 
-From a public repository, you can still build and test Pro-enabled rocks, and publish them to an [additional registry](Publishing-to-Registries) that is itself private.
+From a public repository, you can still build and test Pro-enabled rocks, and publish them to an [additional registry](Publishing-to-registries) that is itself private.
 
-Because the scheduled [vulnerability scan](Vulnerability-Scanning) pulls images from GHCR, images that are not uploaded there cannot be scanned.
+Because the scheduled [vulnerability scan](Vulnerability-scanning) pulls images from GHCR, images that are not uploaded there cannot be scanned.
 
 ## Publishing Pro and non-Pro variants
 
