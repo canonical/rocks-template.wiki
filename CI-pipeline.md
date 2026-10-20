@@ -5,7 +5,7 @@ The template adds two GitHub Actions workflows to your repository. This page exp
 | **Rock pipeline** | `.github/workflows/rock.yml` | push to `main`, pull request to `main`, manual | `canonical/rocks-actions` → `Rock.yaml` |
 | **Threat monitor** | `.github/workflows/threats.yml` | daily at 01:00 UTC, manual | `canonical/rocks-actions` → `Security.yaml` |
 
-Both pass the repository's secrets to the reusable workflows (`secrets: inherit`). See [Secrets and Permissions](Secrets-and-Permissions).
+Both pass the repository's [secrets]((Secrets-and-permissions) to the reusable workflows (`secrets: inherit`).
 
 ## Rock pipeline
 
@@ -18,7 +18,7 @@ Validate ──▶ Build ──▶ Test ──▶ Upload
 
 ### 1. Validate
 
-- Reads and validates `.github/ci.yaml`. Any error here fails the run immediately, with a message pointing to the problem. See the [CI configuration reference](CI-configuration-reference) and [Troubleshooting](Troubleshooting#configuration-validation-errors).
+- Reads and validates `.github/ci.yaml`. Any error here fails the run immediately, with a message pointing to the problem. See the [CI configuration reference](CI-configuration-reference) and [Troubleshooting](Troubleshooting#configuration-validation-errors) for guidance on how to solve these issues.
 - Expands the `images` list into a **build matrix** (one entry per rock) and an **upload matrix** (one entry per rock and extra registry).
 - Reads each rock's `name`, `version` and `base` to compute its [image tag](Defining-your-rock#image-names-and-tags).
 - Chooses the runners for each architecture.
@@ -53,7 +53,7 @@ Runs only when **all** of the following are true:
 Then, per rock:
 
 - **GHCR**: if `ghcr.upload` is `true`, the image is pushed to `ghcr.io/<owner>/<repository>/<name>:<tag>` using the workflow's `GITHUB_TOKEN`. [Pro-enabled rocks are not uploaded to GHCR from public repositories](Ubuntu-Pro-Rocks#public-repositories).
-- **Additional registries**: for each registry listed in the image's `registries`, the image is pushed to `<uri>/<name>:<tag>`. See [Publishing to Registries](Publishing-to-Registries).
+- **Additional registries**: for each [registry](Publishing-to-Registries) listed in the image's `registries`, the image is pushed to `<uri>/<name>:<tag>`.
 
 On pull requests and on branches other than `main`, the pipeline stops after the Test stage, so nothing is published.
 
@@ -62,7 +62,7 @@ On pull requests and on branches other than `main`, the pipeline stops after the
 
 ## Threat monitor
 
-Runs daily and on demand. If `ghcr.cve-scan` is enabled, it pulls each published image from GHCR, scans it for vulnerabilities and opens or updates a GitHub issue when it finds some. See [Vulnerability scanning](Vulnerability-scanning).
+Runs daily and on demand. If `ghcr.cve-scan` is enabled, it pulls each published image from GHCR, [scans it for vulnerabilities](Vulnerability-scanning) and opens or updates a GitHub issue when it finds some.
 
 ## Pinned versions
 
