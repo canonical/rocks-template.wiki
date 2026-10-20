@@ -32,7 +32,7 @@ sudo snap install rockcraft --classic
 rockcraft pack
 ```
 
-See [Defining your rock](Defining-your-rock#building-locally) for more information on local builds, and [Testing your rock](Testing-your-rock#running-the-tests-locally) to run the tests.
+See [Defining your rock](Defining-your-rock#building-locally) for more information on local builds. You can also [test your rock locally](Testing-your-rock#running-the-tests-locally). This is optional.
 
 ## 4. Push and watch the pipeline
 
