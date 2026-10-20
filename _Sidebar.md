@@ -1,21 +1,21 @@
 **[Home](Home)**
 
 **Start here**
-- [Getting Started](Getting-Started)
-- [Repository Layout](Repository-Layout)
+- [Getting started](Getting-started)
+- [Repository layout](Repository-layout)
 
 **Building rocks**
-- [Defining Your Rock](Defining-Your-Rock)
-- [Testing Your Rock](Testing-Your-Rock)
-- [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks)
+- [Defining your rock](Defining-your-rock)
+- [Testing your rock](Testing-your-rock)
+- [Ubuntu Pro rocks](Ubuntu-Pro-rocks)
 
 **CI**
-- [CI Pipeline](CI-Pipeline)
-- [CI Configuration Reference](CI-Configuration-Reference)
-- [Publishing to Registries](Publishing-to-Registries)
-- [Vulnerability Scanning](Vulnerability-Scanning)
-- [Secrets and Permissions](Secrets-and-Permissions)
+- [CI pipeline](CI-pipeline)
+- [CI configuration reference](CI-configuration-reference)
+- [Publishing to registries](Publishing-to-registries)
+- [Vulnerability scanning](Vulnerability-scanning)
+- [Secrets and permissions](Secrets-and-permissions)
 
 **Operations**
-- [Maintaining Your Repository](Maintaining-Your-Repository)
+- [Maintaining your repository](Maintaining-your-repository)
 - [Troubleshooting](Troubleshooting)
