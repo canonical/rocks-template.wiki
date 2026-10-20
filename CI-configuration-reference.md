@@ -1,4 +1,4 @@
-The behaviour of the CI is configured in `.github/ci.yaml`. This page is the complete reference of that file. For guided examples, see [Publishing to registries](Publishing-to-registries) and [Ubuntu Pro Rocks](Ubuntu-Pro-rocks).
+The behaviour of the CI is configured in `.github/ci.yaml`. This page is the complete reference of that file. For guided examples, see [Publishing to registries](Publishing-to-registries) and [Ubuntu Pro rocks](Ubuntu-Pro-rocks).
 
 The file is validated at the start of every run. **Unknown keys are rejected**, so a typo fails the run instead of being silently ignored.
 
@@ -58,11 +58,11 @@ registries:
 | `registries.<name>.uri` | Yes | string | The registry URI including any namespace, for example `docker.io/ubuntu`. Images are published to `<uri>/<rock-name>:<tag>`. |
 | `registries.<name>.auth` | Yes | list | The authentication configuration. It must contain **exactly one** entry. |
 | `registries.<name>.auth[0].method` | Yes | string | One of `basic`, `bearer`, `ecr`, `ecr-public`. |
-| `registries.<name>.auth[0].config` | Yes | object | Parameters of the method. See [authentication methods](#authentication-methods). |
+| `registries.<name>.auth[0].config` | Yes | object | Parameters of the method. See [authentication methods](#authentication-methods) for information on what to include here. |
 
 ### Authentication methods
 
-All credentials are given as references to repository secrets, written as `secrets.<SECRET_NAME>`. Never put actual credentials in `ci.yaml`. See [Secrets and Permissions](Secrets-and-Permissions#referencing-secrets-in-ciyaml).
+All credentials are given as references to repository secrets, written as `secrets.<SECRET_NAME>`. Never put actual credentials in `ci.yaml`. See [Secrets and permissions](Secrets-and-permissions#referencing-secrets-in-ciyaml) for more information on referencing secrets in `ci.yaml`.
 
 | Method | Parameters | Description |
 |---|---|---|
@@ -83,17 +83,17 @@ A list of the rocks to process. Each item describes one rock directory.
 | `lfs` | No | bool | `false` | Intended to download [Git LFS](https://git-lfs.com) files of the repository during the build. See the warning below. |
 | `lfs-include` | No | string | all files | Intended as the `--include` pattern for `git lfs pull`. See the warning below. |
 
-Behaviour worth knowing:
+Behavior worth knowing:
 
 - **Skipped directories**: if the directory has no `rockcraft.yaml`, the image is skipped with a warning. This lets the template work before you add your first rock.
 - **Wildcard**: `"*"` must be the only character in the value (`"my-rocks/*"` is rejected). The `registries`, `pro`, `lfs` and `lfs-include` settings of the entry apply to every directory it matches. Use explicit entries if rocks need different settings.
 - **Duplicates**: entries for the same directory with the same Pro services are merged, and their registries are combined.
-- **Same directory, several variants**: entries for the same directory with *different* Pro services produce separate builds, for example one plain and one `esm-apps` variant. See the [note on tags](Ubuntu-Pro-Rocks#publishing-pro-and-non-pro-variants).
-- **Artifact names must be unique** across all entries. See [Troubleshooting](Troubleshooting#artifact-name-conflict).
+- **Same directory, several variants**: entries for the same directory with *different* Pro services produce separate builds, for example one plain and one `esm-apps` variant. See the [note on tags](Ubuntu-Pro-rocks#publishing-pro-and-non-pro-variants).
+- **Artifact names must be unique** across all entries. See [Troubleshooting](Troubleshooting#artifact-name-conflict) for information on how to troubleshoot artifact name conflicts.
 
 ### `pro`
 
-Settings for building a rock with [Ubuntu Pro](https://ubuntu.com/pro) services. See [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks) for details.
+Settings for building a rock with [Ubuntu Pro](https://ubuntu.com/pro) services. See [Ubuntu Pro rocks](Ubuntu-Pro-rocks) for details.
 
 | Key | Required | Type | Description |
 |---|---|---|---|
@@ -136,7 +136,7 @@ images:
 ```
 
 > [!IMPORTANT]
-> Pro-enabled rocks are not uploaded to GHCR from public repositories. See [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks#public-repositories).
+> Pro-enabled rocks are not uploaded to GHCR from public repositories. See [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks#public-repositories) for more information on this.
 
 ## More examples
 
