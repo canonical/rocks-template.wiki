@@ -1,9 +1,9 @@
-The behaviour of the CI is configured in `.github/ci.yaml`. This page is the complete reference of that file. For guided examples, see [Publishing to Registries](Publishing-to-Registries) and [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks).
+The behaviour of the CI is configured in `.github/ci.yaml`. This page is the complete reference of that file. For guided examples, see [Publishing to Registries](Publishing-to-registries) and [Ubuntu Pro Rocks](Ubuntu-Pro-rocks).
 
 The file is validated at the start of every run. **Unknown keys are rejected**, so a typo fails the run instead of being silently ignored.
 
 > [!NOTE]
-> This reference describes `canonical/rocks-actions` **v1.4.1**, the version pinned by the template. See [Maintaining Your Repository](Maintaining-Your-Repository).
+> This reference describes `canonical/rocks-actions` **v1.4.1**, the version pinned by the template. See [Maintaining your repository](Maintaining-your-repository).
 
 ## Default configuration
 
