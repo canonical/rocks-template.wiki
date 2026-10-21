@@ -1,6 +1,6 @@
-This page describes what the template contains and how to organize your own files.
+This page describes the template contents and how to organize your own files.
 
-## What the template contains
+## Template contents
 
 ```
 .github/
@@ -15,13 +15,13 @@ README.md                    # Placeholder, replace with your rock's README
 
 | File | Purpose |
 |---|---|
-| [`.github/ci.yaml`](CI-Configuration-Reference) | Tells the CI which rocks to build and where to publish them. |
-| `.github/workflows/rock.yml` | Calls `canonical/rocks-actions`' `Rock.yaml`. Triggered on push/PR to `main` and manually. Has `packages: write` permission to publish to GHCR. |
+| [`.github/ci.yaml`](CI-configuration-reference) | Tells the CI which rocks to build and where to publish them. |
+| `.github/workflows/rock.yml` | Calls `canonical/rocks-actions`' `rock.yaml`. Triggered on push/PR to `main` and manually. Has `packages: write` permission to publish to GHCR. |
 | `.github/workflows/threats.yml` | Calls `canonical/rocks-actions`' `Security.yaml`. Triggered daily at 01:00 UTC and manually. Has read-only permissions. |
 | `.gitignore` | Ignores `*.rock`, `.craft-spread*/`, `.spread-reuse*` and editor folders. |
 | `CODEOWNERS` | [GitHub code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). The last matching rule wins. |
 
-Both workflows reference `rocks-actions` by a **pinned commit SHA**. See [Maintaining your repository](Maintaining-your-repository).
+Both workflows reference `rocks-actions` by a [**pinned commit SHA**](Maintaining-your-repository).
 
 ## Adding your rock
 
@@ -80,7 +80,7 @@ images:
 ```
 
 > [!NOTE]
-> The directory names are free-form: the rock's name and image tag come from the `rockcraft.yaml`, not from the path. The path is however used to name the build artifact, so **two images must not resolve to the same artifact name**. See [Troubleshooting](Troubleshooting#artifact-name-conflict).
+> The directory names are free-form: the rock's name and image tag come from the `rockcraft.yaml`, not from the path. The path is however used to name the build artifact, so **two images must not resolve to the same artifact name**.
 
 > [!IMPORTANT]
 > If you move from the root layout to the multi-rock layout, remember to update (or remove) the `directory: "."` entry in `.github/ci.yaml`.
@@ -111,6 +111,6 @@ main/
 
 | File | Where | Purpose |
 |---|---|---|
-| `spread.yaml` | Next to `rockcraft.yaml` | Enables `rockcraft test`; the CI runs the tests when this file exists. See [Testing your rock](Testing-your-rock). |
-| `.trivyignore` | Next to `rockcraft.yaml` | Vulnerability IDs to ignore in the scheduled scan. See [Vulnerability scanning](Vulnerability-scanning#ignoring-vulnerabilities). |
-| `SECURITY.md` | Repository root | Your security policy. See [GitHub's guide](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository). |
+| `spread.yaml` | Next to `rockcraft.yaml` | Enables `rockcraft test`; the CI runs the [tests](Testing-your-rock) when this file exists. |
+| `.trivyignore` | Next to `rockcraft.yaml` | [Vulnerability IDs to ignore](Vulnerability-scanning#ignoring-vulnerabilities) in the scheduled scan. |
+| `SECURITY.md` | Repository root | Your security policy. See [GitHub's guide](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository) for guidance on adding a security policy to your repository. |
