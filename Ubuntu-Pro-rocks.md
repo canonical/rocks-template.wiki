@@ -3,12 +3,11 @@ Rocks can be built with [Ubuntu Pro](https://ubuntu.com/pro) services enabled, f
 ## Prerequisites
 
 1. An **Ubuntu Pro token** with access to the services you want.
-2. Two repository secrets:
+2. Two [repository secrets](Secrets-and-Permissions#pro-rocks):
    - one holding the Pro token,
    - one holding a **passphrase** of your choosing. It encrypts the Pro-enabled build artifacts while they move between workflow jobs, so that Pro content is not exposed in the run's artifacts.
 
-   See [Secrets and Permissions](Secrets-and-Permissions#pro-rocks).
-3. A **private or internal** repository, if you want to upload the rock to GHCR. See [below](#public-repositories).
+3. A **private or internal** repository, if you want to upload the rock to GHCR.
 
 ## Configuration
 
@@ -34,7 +33,7 @@ images:
 | `pro.config.token` | `secrets.<NAME>` of the secret holding the Pro token. |
 | `pro.config.artifact-passphrase` | `secrets.<NAME>` of the secret holding the encryption passphrase. |
 
-Both `token` and `artifact-passphrase` are required. See the [CI configuration reference](CI-configuration-reference#pro).
+Both `token` and `artifact-passphrase` are required.
 
 ## How it works
 
@@ -42,7 +41,7 @@ Both `token` and `artifact-passphrase` are required. See the [CI configuration r
 2. The resulting artifacts are **encrypted** with the passphrase.
 3. The test and upload jobs decrypt them as needed.
 
-The artifact name includes the enabled services (for example `my-rock-0.1-24.04-esm-apps`), so Pro and non-Pro builds of the same directory do not collide.
+The artifact name includes the enabled services, for example `my-rock-0.1-24.04-esm-apps`. This is done so Pro and non-Pro builds of the same directory do not collide.
 
 ## Public repositories
 
