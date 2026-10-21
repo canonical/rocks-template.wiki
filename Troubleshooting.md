@@ -6,7 +6,7 @@ Common problems, grouped by the stage of the [CI pipeline](CI-pipeline) in which
 
 The Validate job fails with a message describing the problem in `.github/ci.yaml`. The most common ones are:
 
-| Message | Cause and fix |
+| Message | Cause/fix |
 |---|---|
 | `Only version 1 of the CI configuration is supported.` | `version` is missing or not `1`. |
 | `cve-scan can not be true if upload is false` | Set `ghcr.upload: true`, or `ghcr.cve-scan: false`. |
