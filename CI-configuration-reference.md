@@ -57,7 +57,7 @@ registries:
 | `registries.<name>` | No | object | A registry. `<name>` is how images refer to it. |
 | `registries.<name>.uri` | Yes | string | The registry URI including any namespace, for example `docker.io/ubuntu`. Images are published to `<uri>/<rock-name>:<tag>`. |
 | `registries.<name>.auth` | Yes | list | The authentication configuration. It must contain **exactly one** entry. |
-| `registries.<name>.auth[0].method` | Yes | string | One of `basic`, `bearer`, `ecr`, `ecr-public`. |
+| `registries.<name>.auth[0].method` | Yes | string | One of `basic`, `ecr`, `ecr-public`. |
 | `registries.<name>.auth[0].config` | Yes | object | Parameters of the method. See [authentication methods](#authentication-methods) for information on what to include here. |
 
 ### Authentication methods
@@ -67,7 +67,6 @@ All credentials are given as references to repository secrets, written as `secre
 | Method | Parameters | Description |
 |---|---|---|
 | `basic` | `username`: secret<br>`password`: secret | Username and password authentication. |
-| `bearer` | `token`: secret | Bearer token authentication. See the warning below. |
 | `ecr` | `region`: string<br>`username`: secret<br>`password`: secret | AWS ECR (private registries). `username` is the AWS access key ID and `password` the AWS secret access key. |
 | `ecr-public` | `region`: string<br>`username`: secret<br>`password`: secret | AWS ECR Public. Same parameters as `ecr`. |
 
