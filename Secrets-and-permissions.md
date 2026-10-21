@@ -53,7 +53,6 @@ Create the secrets listed for the method you use. The names are up to you; they 
 |---|---|
 | `basic` | A username and a password (or access token) |
 | `ecr`, `ecr-public` | An AWS access key ID and an AWS secret access key (the region is not secret) |
-| `bearer` | A token (not currently supported by the upload workflow, see [Publishing to registries](Publishing-to-registries#bearer-token)) |
 
 See [Publishing to registries](Publishing-to-registries#authentication-methods) for examples.
 
