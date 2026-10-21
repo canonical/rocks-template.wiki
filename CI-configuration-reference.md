@@ -89,7 +89,7 @@ Behavior worth knowing:
 - **Wildcard**: `"*"` must be the only character in the value (`"my-rocks/*"` is rejected). The `registries`, `pro`, `lfs` and `lfs-include` settings of the entry apply to every directory it matches. Use explicit entries if rocks need different settings.
 - **Duplicates**: entries for the same directory with the same Pro services are merged, and their registries are combined.
 - **Same directory, several variants**: entries for the same directory with *different* Pro services produce separate builds, for example one plain and one `esm-apps` variant. See the [note on tags](Ubuntu-Pro-rocks#publishing-pro-and-non-pro-variants).
-- **Artifact names must be unique** across all entries. See [Troubleshooting](Troubleshooting#artifact-name-conflict) for information on how to troubleshoot artifact name conflicts.
+- **Artifact names must be unique** across all entries.
 
 ### `pro`
 
