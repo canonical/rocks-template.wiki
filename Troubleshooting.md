@@ -4,7 +4,7 @@ Common problems, grouped by the stage of the [CI pipeline](CI-pipeline) in which
 
 ### Configuration validation errors
 
-The **Validate** job fails with a message describing the problem in `.github/ci.yaml`. The most common ones:
+The Validate job fails with a message describing the problem in `.github/ci.yaml`. The most common ones are:
 
 | Message | Cause and fix |
 |---|---|
@@ -18,17 +18,19 @@ The **Validate** job fails with a message describing the problem in `.github/ci.
 | `Wildcard '*' must be the only character in directory` | Use `directory: "*"` alone; patterns like `rocks/*` are not supported. |
 | `Invalid Ubuntu Pro service '<service>'` | See the [allowed services](CI-Configuration-Reference#pro). |
 
-See the [CI configuration reference](CI-configuration-reference#validation-rules-at-a-glance).
-
 ### Base does not match the expected pattern
+
+This error is displayed in the following way:
 
 ```
 Base '<base>' in '<dir>/rockcraft.yaml' does not match the expected pattern.
 ```
 
-The CI derives the image tag from the rock's `base` (or `build-base` when `base: bare`), which must end with an Ubuntu release (`ubuntu@24.04`, `ubuntu@26.04`, etc.) or `devel`. Fix the `base` in your `rockcraft.yaml`. See [Image names and tags](Defining-your-rock#image-names-and-tags).
+The CI derives the image tag from the rock's `base` (or `build-base` when `base: bare`), which must end with an Ubuntu release (`ubuntu@24.04`, `ubuntu@26.04`, etc.) or `devel`. Fix the `base` in your `rockcraft.yaml`.
 
 ### Artifact name conflict
+
+This error is displayed in the following way:
 
 ```
 Artifact generated from '<dir-a>' and '<dir-b>' have conflicting artifact name '<name>'.
@@ -50,29 +52,31 @@ No directory listed in `images` contains a `rockcraft.yaml`. Check the `director
 
 ### Cannot check out the repository (private/internal repositories)
 
-The build job fails while cloning your repository. Check the [`REPO_CLONER_TOKEN`](Secrets-and-Permissions#repo_cloner_token) secret:
+The build job fails while cloning your repository. Check that the [`REPO_CLONER_TOKEN`](Secrets-and-permissions#repo_cloner_token) secret:
 
-- it exists, with exactly that name,
-- it has **Contents: Read** and **Metadata: Read**,
-- its resource owner is the organization owning the repository, and it has access to this repository,
-- it has **not expired**.
+- exists with exactly that name.
+- has **Contents: Read** and **Metadata: Read**.
+- has the organization owning the repository as the resource owner, and it has access to this repository.
+- has **not expired**.
 
 ### Build fails for an architecture
 
-Only `amd64` and `arm64` have GitHub-hosted runners outside the `canonical` organization. Remove other architectures from `platforms`. See [Platforms](Defining-your-rock#platforms).
+Only `amd64` and `arm64` have GitHub-hosted runners outside the `canonical` organization. Remove other architectures from [`platforms`](Defining-your-rock#platforms).
 
 ### Pro build: token or passphrase missing
+
+This error is displayed in the following way:
 
 ```
 Error: 'pro-token' must be provided in order to use 'pro-services'.
 Error: 'pro-artifact-passphrase' must be provided in order to use 'pro-services'.
 ```
 
-The secret names in `pro.config` do not match existing secrets, or the secrets are empty. See [Ubuntu Pro Rocks](Ubuntu-Pro-Rocks).
+The secret names in `pro.config` do not match existing secrets, or the secrets are empty. Amend this to solve the issue.
 
 ### Spread tests fail
 
-Reproduce locally with `rockcraft test` from the rock's directory (see [Testing your rock](Testing-your-rock#running-the-tests-locally)). Check the Actions log of the Build job: the spread output includes the failing task.
+Reproduce locally with `rockcraft test` from the rock's directory (see [Testing your rock](Testing-your-rock#running-the-tests-locally) for guidance on how to run the tests locally). Check the Actions log of the Build job: the spread output includes the failing task.
 
 ## Test stage
 
@@ -80,7 +84,7 @@ Reproduce locally with `rockcraft test` from the rock's directory (see [Testing 
 
 The Test stage fails the rock when Trivy finds a `HIGH` or `CRITICAL` vulnerability with an available fix. The summary of the run lists the vulnerability IDs, targets and packages.
 
-The usual remedy is to **update the affected package** in the rock (for example, by rebuilding to pull the fixed package, or by bumping the version of the part that provides it).
+The usual remedy is to **update the affected package** in the rock. This can be done, for example, by rebuilding to pull the fixed package, or by bumping the version of the part that provides it.
 
 ### The efficiency check reports problems but the pipeline is green
 
@@ -90,22 +94,24 @@ Expected. The efficiency check is informational and does not fail the pipeline.
 
 ### Nothing was published
 
-The Upload stage only runs for pushes (or manual runs) on `main`, after a successful Test stage. It is skipped on pull requests and other branches. See [CI Pipeline](CI-Pipeline#4-upload).
+The [Upload stage](CI-Pipeline#4-upload) only runs for pushes (or manual runs) on `main`, after a successful Test stage. It is skipped on pull requests and other branches.
 
 Also check that `ghcr.upload` is `true` for GHCR, and that the image lists the registry in `registries` for additional registries.
 
 ### Warning: uploading Pro enabled rocks to GHCR is not allowed
 
+This error is displayed in the following way:
+
 ```
 Uploading Pro enabled rocks to GHCR is not allowed for public repositories.
 ```
 
-Expected for a Pro rock in a public repository. See [Ubuntu Pro rocks](Ubuntu-Pro-rocks#public-repositories).
+Expected for a Pro rock in a [public repository](Ubuntu-Pro-rocks#public-repositories).
 
 ### Registry login fails
 
 - Check that each secret name in `ci.yaml` matches a repository secret exactly (names are case-sensitive).
-- For ECR, `username` is the access key ID and `password` is the secret access key, and `region` must match the registry's region.
+- For ECR, `username` is the access key ID, `password` is the secret access key, and `region` must match the registry's region.
 - Check that the credentials have push permission to the target repository/namespace in `uri`.
 
 ## Threat monitor
