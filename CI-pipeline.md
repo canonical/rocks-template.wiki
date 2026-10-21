@@ -9,11 +9,11 @@ Both pass the repository's [secrets]((Secrets-and-permissions) to the reusable w
 
 ## Rock pipeline
 
-```
-Validate ──▶ Build ──▶ Test ──▶ Upload
-                                  │
-                                  ├─ GHCR              (if ghcr.upload: true)
-                                  └─ extra registries  (if images[].registries is set)
+```mermaid
+flowchart LR
+    V[Validate] --> B[Build] --> T[Test] --> U[Upload]
+    U -->|"if ghcr.upload: true"| G[GHCR]
+    U -->|"if images[].registries is set"| X[Extra registries]
 ```
 
 ### 1. Validate

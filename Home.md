@@ -4,14 +4,28 @@ This repository template gives you a ready-to-use GitHub repository for developi
 
 ## How it works
 
-```
-        you commit                       rocks-template CI                         result
-  ┌─────────────────────┐   ┌───────────────────────────────────────────┐   ┌──────────────────────┐
-  │ rockcraft.yaml      │   │ Validate → Build → Test → Upload          │   │ ghcr.io/<owner>/     │
-  │ spread.yaml (tests) │──▶│  (on every push/PR; upload only on main)  │──▶│   <repo>/<name>:<tag>│
-  │ .github/ci.yaml     │   │                                           │   │ + extra registries   │
-  └─────────────────────┘   │ Threat monitor (daily vulnerability scan) │   └──────────────────────┘
-                            └───────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph commit["You commit"]
+        direction TB
+        R["rockcraft.yaml"]
+        S["spread.yaml (tests)"]
+        C[".github/ci.yaml"]
+    end
+
+    subgraph ci["rocks-template CI"]
+        direction TB
+        P["Rock pipeline<br/>Validate → Build → Test → Upload<br/>(every push/PR; upload only on main)"]
+        T["Threat monitor<br/>(daily vulnerability scan)"]
+    end
+
+    subgraph result["Result"]
+        direction TB
+        G["ghcr.io/&lt;owner&gt;/&lt;repo&gt;/&lt;name&gt;:&lt;tag&gt;"]
+        X["Extra registries"]
+    end
+
+    commit --> ci --> result
 ```
 
 The workflows in your repository are thin wrappers around reusable workflows from [`canonical/rocks-actions`](https://github.com/canonical/rocks-actions). Their behaviour is controlled by a single file, [`.github/ci.yaml`](CI-Configuration-Reference).
