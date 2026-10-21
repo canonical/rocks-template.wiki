@@ -1,9 +1,9 @@
 Every rock is tested in two complementary ways:
 
-1. **Your tests**: [spread](https://github.com/canonical/spread) tests, which you write, run with `rockcraft test`. They only run if a `spread.yaml` exists next to your `rockcraft.yaml`.
+1. **Your tests**: [Spread](https://github.com/canonical/spread) tests, written by the user, run with `rockcraft test`. They only run if a `spread.yaml` exists next to your `rockcraft.yaml`.
 2. **Generic checks**: a fixed set of checks that run on every rock, with nothing for you to write.
 
-## Your tests: spread
+## Your tests
 
 If `spread.yaml` exists in the rock's directory, the CI runs `rockcraft test` as part of the `build` stage. If the file does not exist, this step is skipped (the generic checks still run).
 
@@ -63,7 +63,7 @@ kill-timeout: 1h
 
 ### `task.yaml`
 
-Each test is a directory under the suite containing a `task.yaml`. The `execute` block is a Bash script; the test fails if it exits with a non-zero status.
+Each test is specified as a directory under the suite containing a `task.yaml`. The `execute` block is a Bash script; the test fails if it exits with a non-zero status.
 
 ```yaml
 summary: test the 'my-rock-name' project
@@ -77,20 +77,20 @@ Add more directories (for example `spread/general/another-test/task.yaml`) to ad
 
 ### Running the tests locally
 
-You need [Rockcraft](https://ubuntu.com/containers/rockcraft) and [LXD](https://canonical.com/lxd):
+You need Rockcraft and [LXD](https://canonical.com/lxd). Run:
 
 ```bash
 sudo snap install rockcraft --classic
 sudo snap install lxd
 ```
 
-Then, from the directory containing `spread.yaml`:
+Then, from the directory containing `spread.yaml`, run:
 
 ```bash
 rockcraft test
 ```
 
-To run every test in a repository that hosts several rocks:
+To run every test in a repository that hosts several rocks use:
 
 ```bash
 for dir in $(find . -name spread.yaml -exec dirname {} \;); do
@@ -112,7 +112,7 @@ After all rocks are built, the **Test** stage runs these checks against every re
 | Vulnerabilities | Scans for vulnerabilities with [Trivy](https://trivy.dev). | Yes |
 | Malware | Scans the image filesystem. | Yes |
 
-The upload stage only starts after the Test stage succeeds. See the [CI Pipeline](CI-Pipeline).
+The upload stage only starts after the Test stage succeeds.
 
 > [!NOTE]
 > The Test stage reports its results per rock in the GitHub Actions run. If the vulnerability check fails, see [Troubleshooting](Troubleshooting#vulnerability-test-fails).
