@@ -12,7 +12,7 @@ The same pin is used in `.github/workflows/threats.yml`.
 
 Pinning to a full SHA guarantees that the code your CI runs only changes when you decide it should.
 
-### To update
+### Update process
 
 1. Pick a release from the [rocks-actions tags](https://github.com/canonical/rocks-actions/tags).
 2. Replace the SHA and the comment in **both** workflow files (`rock.yml` and `threats.yml`) with the new release's commit SHA and tag.
@@ -32,6 +32,6 @@ The template's workflow files are small, and the logic lives in `rocks-actions`,
 ## Housekeeping checklist
 
 - **`CODEOWNERS`**: keep it up to date so the right people review changes.
-- **`REPO_CLONER_TOKEN`**: renew before it expires (private/internal repositories only). See [Secrets and Permissions](Secrets-and-Permissions#repo_cloner_token) for more information on this token.
+- **`REPO_CLONER_TOKEN`**: renew before it expires (private/internal repositories only). See [Secrets and Permissions](Secrets-and-permissions#repo_cloner_token) for more information on this token.
 - **Registry credentials**: rotate regularly and update the matching secrets.
 - **Vulnerability issues**: triage the issues opened by the [Threat monitor](Vulnerability-scanning), and prune stale entries from `.trivyignore`.
