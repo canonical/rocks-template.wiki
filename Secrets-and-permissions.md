@@ -66,8 +66,6 @@ Create two secrets and reference them from the image's `pro.config`:
 | `token` | Your Ubuntu Pro token |
 | `artifact-passphrase` | A passphrase you choose; it encrypts the Pro build artifacts between jobs. Use a long, random value. |
 
-See [Ubuntu Pro rocks](Ubuntu-Pro-rocks).
-
 ## `GITHUB_TOKEN` and workflow permissions
 
 `GITHUB_TOKEN` is created automatically for each run, and is not something you configure. The workflows request only the access they need:
