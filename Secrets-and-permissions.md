@@ -1,15 +1,15 @@
-This page lists every secret and permission the template can use. Secrets are created in your repository (or organisation) under **Settings → Secrets and variables → Actions**.
+This page lists every secret and permission the template can use. Secrets are created in your repository (or organization) under **Settings → Secrets and variables → Actions**.
 
-The workflows pass all available secrets to the reusable workflows (`secrets: inherit`), so organisation-level secrets shared with the repository work too.
+The workflows pass all available secrets to the reusable workflows (`secrets: inherit`), so organization-level secrets shared with the repository work too.
 
 ## Summary
 
-| Secret | Needed when | Described in |
-|---|---|---|
-| `REPO_CLONER_TOKEN` | The repository is **private or internal** | [below](#repo_cloner_token) |
-| Registry credentials (your names) | Publishing to [additional registries](Publishing-to-Registries) | [below](#additional-registries) |
-| Pro token and passphrase (your names) | Building [Ubuntu Pro rocks](Ubuntu-Pro-Rocks) | [below](#pro-rocks) |
-| `GITHUB_TOKEN` | Always, but **automatic** | [below](#github_token-and-workflow-permissions) |
+| Secret | Needed when |
+|---|---|
+| `REPO_CLONER_TOKEN` | The repository is **private or internal** |
+| Registry credentials (your names) | Publishing to [additional registries](Publishing-to-registries) |
+| Pro token and passphrase (your names) | Building [Ubuntu Pro rocks](Ubuntu-Pro-Rocks) |
+| `GITHUB_TOKEN` | Always, but **automatic** |
 
 ## `REPO_CLONER_TOKEN`
 
