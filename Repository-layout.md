@@ -19,7 +19,7 @@ README.md                    # Placeholder, replace with your rock's README
 | `.github/workflows/rock.yml` | Calls `canonical/rocks-actions`' `rock.yaml`. Triggered on push/PR to `main` and manually. Has `packages: write` permission to publish to GHCR. |
 | `.github/workflows/threats.yml` | Calls `canonical/rocks-actions`' `Security.yaml`. Triggered daily at 01:00 UTC and manually. Has read-only permissions. |
 | `.gitignore` | Ignores `*.rock`, `.craft-spread*/`, `.spread-reuse*` and editor folders. |
-| `CODEOWNERS` | [GitHub code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). The last matching rule wins. |
+| `CODEOWNERS` | GitHub code owners. The last matching rule wins. |
 
 Both workflows reference `rocks-actions` by a [**pinned commit SHA**](Maintaining-your-repository).
 

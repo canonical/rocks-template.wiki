@@ -85,7 +85,3 @@ docker run --rm my-rock-name:latest
 
 > [!TIP]
 > Running `rockcraft pack` locally is the quickest way to find recipe errors. The CI uses the same Rockcraft build step, so a rock that packs locally will normally pack in the CI too.
-
-## Where to put the file
-
-Put `rockcraft.yaml` in the directory referenced by `images[].directory` in `.github/ci.yaml` (the [repository root by default](Repository-layout#single-rock-at-the-repository-root-default)).

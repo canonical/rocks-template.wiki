@@ -77,7 +77,7 @@ Add more directories (for example `spread/general/another-test/task.yaml`) to ad
 
 ### Running the tests locally
 
-You need Rockcraft and [LXD](https://canonical.com/lxd). Run:
+You need Rockcraft and [LXD](https://canonical.com/lxd/docs/latest/). Run:
 
 ```bash
 sudo snap install rockcraft --classic

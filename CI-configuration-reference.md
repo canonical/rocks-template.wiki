@@ -27,9 +27,9 @@ images:
 | Key | Required | Type | Description |
 |---|---|---|---|
 | `version` | Yes | int | Version of the configuration format. Must be `1`. |
-| [`ghcr`](#ghcr) | Yes | object | Publishing to the GitHub Container Registry and scanning. |
-| [`registries`](#registries) | Yes | map | Additional registries that images can be published to. May be empty. |
-| [`images`](#images) | Yes | list | The rocks to build, test and upload. |
+| `ghcr` | Yes | object | Publishing to the GitHub Container Registry and scanning. |
+| `registries` | Yes | map | Additional registries that images can be published to. May be empty. |
+| `images` | Yes | list | The rocks to build, test and upload. |
 
 ## `ghcr`
 
@@ -77,8 +77,8 @@ A list of the rocks to process. Each item describes one rock directory.
 | Key | Required | Type | Default | Description |
 |---|---|---|---|---|
 | `directory` | No | string | repository root | Directory containing the `rockcraft.yaml`. `"."` (or omitting the key) means the repository root. The single value `"*"` matches every directory in the repository that contains a `rockcraft.yaml`. |
-| `registries` | No | list[string] | `[]` | Names of the [additional registries](#registries) to publish this rock to, in addition to GHCR (if enabled). Every name must be defined in `registries`. |
-| [`pro`](#pro) | No | object | none | Build the rock with Ubuntu Pro services. |
+| `registries` | No | list[string] | `[]` | Names of the additional registries to publish this rock to, in addition to GHCR (if enabled). Every name must be defined in `registries`. |
+| `pro` | No | object | none | Build the rock with Ubuntu Pro services. |
 | `lfs` | No | bool | `false` | Intended to download [Git LFS](https://git-lfs.com) files of the repository during the build. See the warning below. |
 | `lfs-include` | No | string | all files | Intended as the `--include` pattern for `git lfs pull`. See the warning below. |
 
@@ -92,7 +92,7 @@ Behavior worth knowing:
 
 ### `pro`
 
-Settings for building a rock with [Ubuntu Pro](https://ubuntu.com/pro) services. See [Ubuntu Pro rocks](Ubuntu-Pro-rocks) for details.
+Settings for building a rock with [Ubuntu Pro](https://ubuntu.com/pro) services.
 
 | Key | Required | Type | Description |
 |---|---|---|---|

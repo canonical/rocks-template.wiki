@@ -5,7 +5,7 @@ The template adds two GitHub Actions workflows to your repository. This page exp
 | **Rock pipeline** | `.github/workflows/rock.yml` | push to `main`, pull request to `main`, manual | `canonical/rocks-actions` → `Rock.yaml` |
 | **Threat monitor** | `.github/workflows/threats.yml` | daily at 01:00 UTC, manual | `canonical/rocks-actions` → `Security.yaml` |
 
-Both pass the repository's [secrets]((Secrets-and-permissions) to the reusable workflows (`secrets: inherit`).
+Both pass the repository's [secrets](Secrets-and-permissions) to the reusable workflows (`secrets: inherit`).
 
 ## Rock pipeline
 
@@ -30,9 +30,9 @@ If an image's directory has no `rockcraft.yaml`, it is skipped with a warning. I
 For each rock, and each architecture in its `platforms`:
 
 1. Checks out your repository (using [`REPO_CLONER_TOKEN`](Secrets-and-permissions#repo_cloner_token) for private and internal repositories).
-2. Attaches Ubuntu Pro, if [requested](Ubuntu-Pro-rocks).
+2. Attaches Ubuntu Pro, if requested.
 3. Packs the rock with Rockcraft.
-4. Runs your [spread tests](Testing-your-rock#your-tests-spread), if the rock has a `spread.yaml`.
+4. Runs your spread tests, if the rock has a `spread.yaml`.
 
 The per-architecture results are then assembled into a single multi-architecture OCI archive, stored as a workflow artifact. Pro-enabled artifacts are encrypted with your passphrase.
 
@@ -40,7 +40,7 @@ The artifact is named after the rock's directory (`/` replaced by `-`), or after
 
 ### 3. Test
 
-Runs the [generic checks](Testing-your-rock#generic-checks) on every built rock. A failure for one rock does not cancel the others.
+Runs the generic checks on every built rock. A failure for one rock does not cancel the others.
 
 ### 4. Upload
 
@@ -52,7 +52,7 @@ Runs only when **all** of the following are true:
 
 Then, per rock:
 
-- **GHCR**: if `ghcr.upload` is `true`, the image is pushed to `ghcr.io/<owner>/<repository>/<name>:<tag>` using the workflow's `GITHUB_TOKEN`. [Pro-enabled rocks are not uploaded to GHCR from public repositories](Ubuntu-Pro-Rocks#public-repositories).
+- **GHCR**: if `ghcr.upload` is `true`, the image is pushed to `ghcr.io/<owner>/<repository>/<name>:<tag>` using the workflow's `GITHUB_TOKEN`. Pro-enabled rocks are not uploaded to GHCR from public repositories.
 - **Additional registries**: for each [registry](Publishing-to-Registries) listed in the image's `registries`, the image is pushed to `<uri>/<name>:<tag>`.
 
 On pull requests and on branches other than `main`, the pipeline stops after the Test stage, so nothing is published.
@@ -70,7 +70,7 @@ The template calls `canonical/rocks-actions` through a full commit SHA (with the
 
 ## Customizing
 
-Almost everything you will want to change is in [`.github/ci.yaml`](CI-configuration-reference):
+Almost everything you will want to change is in `.github/ci.yaml`:
 
 - which rock directories are built
 - whether to publish to GHCR
