@@ -17,7 +17,7 @@ ghcr.io/<owner>/<repository>/<rock-name>:<version>-<base>_edge
 
 using the workflow's built-in `GITHUB_TOKEN`; you do not need to create a secret. The `rock.yml` workflow already grants the required `packages: write` permission.
 
-Set `upload: false` to build and test without publishing. Disabling GHCR upload also disables the [vulnerability scan](Vulnerability-ccanning), which scans the images published there.
+Set `upload: false` to build and test without publishing. Disabling GHCR upload also disables the [vulnerability scan](Vulnerability-scanning), which scans the images published there.
 
 ## Additional registries
 
